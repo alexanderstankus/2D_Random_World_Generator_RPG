@@ -12,12 +12,14 @@ public class World {
     private final int WIDTH;
     private final int LENGTH;
     TETile[][] grid;
-    ArrayList<TETile> floorTypes = new ArrayList<>();
+    ArrayList<TETile> floorTypes = new ArrayList<TETile>();
 
     public World(int width, int length) {
         this.WIDTH = width;
         this.LENGTH = length;
         grid = new TETile[WIDTH][LENGTH];
+        generateBlankGrid();
+
     }
 
     //Initalize all tiles to black
@@ -28,18 +30,20 @@ public class World {
             }
         }
     }
-
-    floorTypes.(Tileset.FLOOR);
+private void roomHallGenerator() {
+    floorTypes.add(Tileset.FLOOR);
+    floorTypes.add(Tileset.WALL);
+    floorTypes.add(Tileset.NOTHING);
 
     //Randomly insert other tiles into grid
-        floorTypes = [Tileset.FLOOR, Tileset.WALL, Tileset.NOTHING];
     Random tile = new Random();
     for (int row = 0; row < WIDTH; row++) {
         for (int col = 0; col < LENGTH; col++) {
-            int nextTile = tile.nextInt(floorTypes.length);
-            grid[row][col] = floorTypes[nextTile];
+            int nextTile = tile.nextInt(floorTypes.size());
+            grid[row][col] = floorTypes.get(nextTile);
         }
     }
+}
 
 
 
