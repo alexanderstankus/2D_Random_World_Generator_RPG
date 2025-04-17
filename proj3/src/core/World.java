@@ -13,7 +13,6 @@ public class World {
     private final int LENGTH;
     TETile[][] grid;
     ArrayList<TETile> floorTypes = new ArrayList<TETile>();
-    Random random = new Random();
 
     public World(int width, int length) {
         this.WIDTH = width;
@@ -35,12 +34,6 @@ private void roomHallGenerator() {
     floorTypes.add(Tileset.FLOOR);
     floorTypes.add(Tileset.WALL);
     floorTypes.add(Tileset.NOTHING);
-    //create 4 rooms
-    for (int i = 0; i < 5; i++) {
-        new RoomGenerator(random.nextInt(95 - 5 + 1) + 5,
-                random.nextInt(95 - 5 + 1) + 5,
-                random.nextInt(5 - 3 + 1) + 3,
-                random.nextInt(5 - 3 + 1) + 3, grid);
 
     //Randomly insert other tiles into grid
     Random tile = new Random();

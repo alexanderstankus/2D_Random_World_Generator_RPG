@@ -41,12 +41,14 @@ public class RoomGenerator {
                 intersect = true;
                 roomDrawer();
 
+            }
         }
+        if (!intersect) {
+            roomDrawer();
+            roomCounter++;
         }
-        roomDrawer();
-        roomCounter++;
-    }
 
+    }
 
 
     public TETile[][] roomDrawer() {
@@ -58,22 +60,22 @@ public class RoomGenerator {
                 world[row][col] = Tileset.FLOOR;
             }
         }
-            for (int row = this.y; row < this.endY; row++) {
-                for (int col = this.x; col < this.endX; col++) {
-                    boolean isRoomEdge = (col == this.x || col == this.endX - 1 ||
-                            row == this.y || row == this.endY - 1);
-                    boolean isNothing = world[col][row] == Tileset.NOTHING;
+        for (int row = this.y; row < this.endY; row++) {
+            for (int col = this.x; col < this.endX; col++) {
+                boolean isRoomEdge = (col == this.x || col == this.endX - 1 ||
+                        row == this.y || row == this.endY - 1);
+                boolean isNothing = world[col][row] == Tileset.NOTHING;
 
-                    if (isRoomEdge && isNothing) {
-                        world[col][row] = Tileset.WALL;
-                    }
+                if (isRoomEdge && isNothing) {
+                    world[col][row] = Tileset.WALL;
                 }
             }
+        }
 
 
         return world;
     }
 
 
-    }
+}
 
