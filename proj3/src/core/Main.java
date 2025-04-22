@@ -45,13 +45,71 @@ public class Main {
         while (true) {
             if(StdDraw.hasNextKeyTyped()) {
                 char input = Character.toUpperCase(StdDraw.nextKeyTyped());
-
                 //Check for inputs
-                if(input == 'Q') {
-
-                } else if(input == '')
+                if (input == 'Q') {
+                    System.exit(0);
+                } else if(input == 'N') {
+                    getInputSeed();
+                    return;
+                } else {
+                    LambdaCraft loadedGame = new LambdaCraft();
+                    return;
+                }
             }
+        }
+    }
 
+    private static void getInputSeed() {
+        String seed = "";
+        displaySeedMenu(seed);
+        while (true) {
+            if (StdDraw.hasNextKeyTyped()) {
+                char input = StdDraw.nextKeyTyped();
+                if (Character.isDigit(input)) {
+                    seed += input;
+                } else if (input == 's' || input == 'S') {
+                    LambdaCraft newGame = new LambdaCraft();
+                    TERenderer rend = new TERenderer();
+                    rend.initialize(80, 60); //actually rendering game
+                    TETile[][] renderedWorld = newGame.playWithInputSeed("N" + seed + "S");
+                    rend.renderFrame(renderedWorld);
+                    startRealTimeGame(newGame, rend);
+                }
+
+                displaySeedMenu(seed);
+            }
+        }
+    }
+
+    private static void displaySeedMenu(String seed) {
+        StdDraw.clear(StdDraw.BLACK);
+        Font title = new Font("Courier New", Font.BOLD, 50);
+        Font sub = new Font("Courier New", Font.PLAIN, 28);
+
+        StdDraw.setFont(title);
+        StdDraw.setPenColor(StdDraw.WHITE);
+        StdDraw.text(40, 30, "NEW WORLD");
+
+        StdDraw.setFont(sub);
+        StdDraw.text(40, 20, "ENTER SEED: " + seed + "_");
+        StdDraw.show();
+    }
+
+    public static void startRealTimeGame(LambdaCraft game, TERenderer rend) {
+        while (true) {
+            if (StdDraw.hasNextKeyTyped()) {
+                char input = Character.toUpperCase(StdDraw.nextKeyTyped());
+                if ("WASD".indexOf(input) >= 0) {
+                    game.steve.moveAvatar(input);
+                    rend.renderFrame(game.getWorld());
+                } else if (input == ':') {
+                    while (!StdDraw.hasNextKeyTyped()) {}
+                    char next = Character.toUpperCase(StdDraw.nextKeyTyped());
+                    if (next == 'Q') {
+                        System.exit(0);
+                    }
+                }
+            }
         }
     }
 }
