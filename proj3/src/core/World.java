@@ -24,7 +24,7 @@ public class World {
         this.rand = new Random();
 
         generateBlankGrid();
-        generateRandomRooms(8); //will implement
+        generateRandomRooms(18); //will implement
         connectRoomsByCenter(); //will implement
 
     }
