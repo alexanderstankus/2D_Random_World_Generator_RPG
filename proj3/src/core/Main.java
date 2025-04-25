@@ -102,8 +102,11 @@ public class Main {
                 if ("WASD".indexOf(input) >= 0) {
                     game.steve.moveAvatar(input);
                     rend.renderFrame(game.getWorld());
+                    startHUD(game);
+
                 } else if (input == ':') {
-                    while (!StdDraw.hasNextKeyTyped()) {}
+                    while (!StdDraw.hasNextKeyTyped()) {
+                    }
                     char next = Character.toUpperCase(StdDraw.nextKeyTyped());
                     if (next == 'Q') {
                         System.exit(0);
@@ -112,4 +115,19 @@ public class Main {
             }
         }
     }
+        public static void startHUD(LambdaCraft game) {
+
+            TETile currTile = game.steve.getPrevTile();
+
+            Font sub = new Font("Pixelify Sans", Font.PLAIN, 18);
+            StdDraw.setFont(sub);
+            StdDraw.setPenColor(StdDraw.WHITE);
+            StdDraw.textLeft(1, 58, "Current Tile: " + currTile.description());
+            StdDraw.show();
+        }
+
+
+
+
 }
+
