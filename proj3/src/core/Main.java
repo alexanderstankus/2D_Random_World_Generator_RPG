@@ -8,6 +8,15 @@ import java.awt.*;
 import java.io.IOException;
 
 public class Main {
+    private static final String[][] DIALOGUES = {
+            {"Greetings, steve! How can I help you?", "I am looking for an adventure!", "I want nothing to do with you."},
+            {"Beware the darkness ahead.", "Thanks for the warning!", "I fear nothing!"},
+            {"The ruins whisper secrets to those who listen.", "Tell me more.", "I have no time for stories."},
+            {"Many have tried, few have succeeded.", "I'm ready to face the challenge!", "Maybe another day."},
+            {"These lands are cursed.", "How can I lift the curse?", "I laugh in the face of curses!"},
+            {"You must travel back to your exact starting position, hope you remembered it ;)", "omw!", "Nah, I'll just let it be."}
+    };
+    private static int dialogueIndex = 0;
     public static void main(String[] args) {
         displayMenu();
     }
@@ -131,6 +140,12 @@ public class Main {
                 if ("WASD".indexOf(input) >= 0) {
                     pastInputs.append(input);
                     game.steve.moveAvatar(input);
+
+                    //Check if player is within one block radius of
+                    //NPC
+                    if (playerWithinRadiusNPC(game.steve, game.npc)) {
+                        generateDialogue(game);
+                    }
                 } else if (input == ':') {
                     while (!StdDraw.hasNextKeyTyped()) {}
                     char next = Character.toUpperCase(StdDraw.nextKeyTyped());
@@ -147,6 +162,7 @@ public class Main {
 
         }
     }
+
 
     private static void saveGame(String input, long seed) {
         String dataToSave = "N" + seed + "S" + input;
@@ -189,6 +205,66 @@ public class Main {
         StdDraw.show();
         StdDraw.textLeft(1, 57, "Mouse over: " + currentMouseTile);
         StdDraw.show();
+    }
+
+    private static boolean playerWithinRadiusNPC(Avatar steve, NPC npc) {
+        int x = Math.abs(steve.getX() - npc.getNpcX());
+        int y = Math.abs(steve.getY() - npc.getNpcY());
+
+        return x <= 1 && y <= 1;
+    }
+
+    private static void generateDialogue(LambdaCraft game) {
+        StdDraw.clear(Color.BLACK);
+        StdDraw.enableDoubleBuffering();
+
+        //Basic Dialogue before gpt
+        String[] selectedDialogue = DIALOGUES[dialogueIndex];
+        String npcFirstLine = selectedDialogue[0];
+        String steveFirstOption = "1 - " + selectedDialogue[1];
+        String steveSecondOption = "2 - " + selectedDialogue[2];
+
+        while (true) {
+            StdDraw.clear(Color.BLACK);
+            StdDraw.setPenColor(StdDraw.WHITE);
+            Font dialogue = new Font("Courier New", Font.PLAIN, 20);
+            StdDraw.setFont(dialogue);
+
+            StdDraw.text(40, 40, npcFirstLine);
+            StdDraw.text(40, 35, steveFirstOption);
+            StdDraw.text(40, 33, steveSecondOption);
+
+            StdDraw.show();
+
+            //Get User input
+            if (StdDraw.hasNextKeyTyped()) {
+                char input = StdDraw.nextKeyTyped();
+                if (input == '1') {
+                    getDialouge("You chose: " + selectedDialogue[1], game);
+                    break;
+                } else if (input == '2') {
+                    getDialouge("You chose: " + selectedDialogue[2], game);
+                    break;
+                }
+            }
+            StdDraw.pause(20);
+        }
+        dialogueIndex++;
+        if (dialogueIndex >= DIALOGUES.length) {
+            dialogueIndex = DIALOGUES.length - 1;
+        }
+    }
+
+    private static void getDialouge(String text, LambdaCraft game) {
+        StdDraw.clear(Color.BLACK);
+        StdDraw.setPenColor(Color.WHITE);
+        Font dialogue = new Font("Courier New", Font.PLAIN, 20);
+        StdDraw.setFont(dialogue);
+
+        StdDraw.text(40, 35, text);
+        StdDraw.show();
+        StdDraw.pause(1500);
+
     }
 }
 

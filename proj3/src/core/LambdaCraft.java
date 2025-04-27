@@ -10,6 +10,7 @@ public class LambdaCraft {
     private int avatarX, avatarY;
     public long seed;
     public Avatar steve;
+    public NPC npc;
 
     //helper method from main to create world with inputted seed
     public TETile[][] playWithInputSeed(String inputSeed) {
@@ -24,6 +25,7 @@ public class LambdaCraft {
 
             // Place avatar randomly on floor
             steve = new Avatar(world);
+            npc = new NPC(world, steve);
 
             // Process remaining commands
             for (int i = sIndex + 1; i < inputSeed.length(); i++) {

@@ -34,6 +34,8 @@ public class Tileset {
     public static final TETile TREE = new TETile('♠', Color.green, Color.black, "tree", 11);
 
     public static final TETile CELL = new TETile('█', Color.white, Color.black, "cell", 12);
+    //For our NPC (Primary Ambition)
+    public static final TETile NPC = new TETile('!', Color.red, Color.black, "npc", 13);
 }
 
 
