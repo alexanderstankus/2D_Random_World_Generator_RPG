@@ -21,7 +21,7 @@ public class World {
         this.WIDTH = width;
         this.LENGTH = length;
         this.grid = new TETile[WIDTH][LENGTH];
-        this.rand = new Random();
+        this.rand = new Random(seed);
 
         generateBlankGrid();
         generateRandomRooms(18); //will implement

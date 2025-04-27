@@ -6,6 +6,7 @@ public class Avatar {
     private int x;
     private int y;
     private final TETile[][] world;
+    private TETile currentTileStandingOn;
 
     public Avatar(TETile[][] world) {
         this.world = world;
@@ -17,6 +18,7 @@ public class Avatar {
                 if (world[x][y] == Tileset.FLOOR) {
                     this.x = x;
                     this.y = y;
+                    currentTileStandingOn = world[x][y];
                     world[x][y] = Tileset.AVATAR;
                     return;
                 }
@@ -41,6 +43,7 @@ public class Avatar {
             world[x][y] = Tileset.FLOOR;
             x = movedX;
             y = movedY;
+            currentTileStandingOn = world[x][y];
             world[x][y] = Tileset.AVATAR;
         }
     }
@@ -58,4 +61,5 @@ public class Avatar {
     public int getX() {
         return x;
     }
+    public TETile getCurrentTileStandingOn() { return currentTileStandingOn; }
 }
