@@ -2,6 +2,10 @@ package core;
 import tileengine.TETile;
 import tileengine.Tileset;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+import java.io.IOException;
+
 public class Avatar {
     private int x;
     private int y;
@@ -25,7 +29,9 @@ public class Avatar {
             }
         }
     }
-    public void moveAvatar(char movement) {
+    public void moveAvatar(char movement) throws UnsupportedAudioFileException, LineUnavailableException, IOException {
+        BackgroundSound audio = new BackgroundSound();
+        audio.movementPlayer("audioFiles/movementAudio.wav");
         int movedX = x;
         int movedY = y;
 

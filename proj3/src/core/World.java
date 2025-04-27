@@ -5,8 +5,11 @@ import tileengine.TERenderer;
 import tileengine.TETile;
 import tileengine.Tileset;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import java.awt.*;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -21,7 +24,7 @@ public class World {
     private Random rand = new Random();
 
 
-    public World(int width, int length, long seed) {
+    public World(int width, int length, long seed) throws UnsupportedAudioFileException, LineUnavailableException, IOException {
         this.WIDTH = width;
         this.LENGTH = length;
         this.grid = new TETile[WIDTH][LENGTH];
@@ -36,13 +39,16 @@ public class World {
     //Helper Methods
 
 
-    private void generateBlankGrid() {
+    private void generateBlankGrid() throws UnsupportedAudioFileException, LineUnavailableException, IOException {
         //Initalize all tiles to black
         for(int row = 0; row < WIDTH; row++) {
             for(int col = 0; col < LENGTH; col++) {
                 grid[row][col] = Tileset.NOTHING;
             }
         }
+        BackgroundSound.Stop();
+        BackgroundSound audio = new BackgroundSound();
+        audio.menuPlayer("audioFiles/gamePlay.wav");
     }
 
 

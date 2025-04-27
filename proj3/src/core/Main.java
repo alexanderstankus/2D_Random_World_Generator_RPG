@@ -4,6 +4,8 @@ import net.sf.saxon.expr.ItemFilter;
 import tileengine.TERenderer;
 import tileengine.TETile;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import java.awt.*;
 import java.io.IOException;
 
@@ -17,14 +19,15 @@ public class Main {
             {"You must travel back to your exact starting position, hope you remembered it ;)", "omw!", "Nah, I'll just let it be."}
     };
     private static int dialogueIndex = 0;
-    public static void main(String[] args) {
+    public static BackgroundSound audio;
+    public static void main(String[] args) throws UnsupportedAudioFileException, LineUnavailableException, IOException {
         displayMenu();
     }
 
     //helper methods - will need to one to display the menu
     //and another to then start up the game
 
-    public static void displayMenu() {
+    public static void displayMenu() throws UnsupportedAudioFileException, LineUnavailableException, IOException {
         int canvasWidth = 80;
         int canvasHeight = 60;
 
@@ -38,7 +41,10 @@ public class Main {
 
     }
 
-    public static void createMenuScreen() {
+    public static void createMenuScreen() throws UnsupportedAudioFileException, LineUnavailableException, IOException {
+        // add music
+        audio = new BackgroundSound();
+        audio.menuPlayer("audioFiles/mainMenu.wav");
         StdDraw.clear(StdDraw.BLACK);
         Font title = new Font("Courier New", Font.BOLD, 50);
         Font sub = new Font("Courier New", Font.PLAIN, 28);
@@ -95,7 +101,7 @@ public class Main {
         }
     }
 
-    private static void getInputSeed() {
+    private static void getInputSeed() throws UnsupportedAudioFileException, LineUnavailableException, IOException {
         String seed = "";
         displaySeedMenu(seed);
         while (true) {
@@ -131,7 +137,7 @@ public class Main {
         StdDraw.show();
     }
 
-    public static void startRealTimeGame(LambdaCraft game, TERenderer rend) {
+    public static void startRealTimeGame(LambdaCraft game, TERenderer rend) throws UnsupportedAudioFileException, LineUnavailableException, IOException {
         //Need a string to store all of the movements
         StringBuilder pastInputs = new StringBuilder();
         while (true) {
@@ -214,7 +220,9 @@ public class Main {
         return x <= 1 && y <= 1;
     }
 
-    private static void generateDialogue(LambdaCraft game) {
+    private static void generateDialogue(LambdaCraft game) throws UnsupportedAudioFileException, LineUnavailableException, IOException {
+        BackgroundSound audio = new BackgroundSound();
+        audio.movementPlayer("audioFiles/npc.wav");
         StdDraw.clear(Color.BLACK);
         StdDraw.enableDoubleBuffering();
 

@@ -4,6 +4,10 @@ import tileengine.TETile;
 import tileengine.Tileset;
 import tileengine.TERenderer;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+import java.io.IOException;
+
 public class LambdaCraft {
     private TETile[][] world;
     private World generateWorld;
@@ -13,7 +17,7 @@ public class LambdaCraft {
     public NPC npc;
 
     //helper method from main to create world with inputted seed
-    public TETile[][] playWithInputSeed(String inputSeed) {
+    public TETile[][] playWithInputSeed(String inputSeed) throws UnsupportedAudioFileException, LineUnavailableException, IOException {
         inputSeed = inputSeed.toUpperCase();
 
         if (inputSeed.startsWith("N")) {
