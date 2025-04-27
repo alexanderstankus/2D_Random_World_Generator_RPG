@@ -47,7 +47,7 @@ public class Avatar {
             world[x][y] = Tileset.AVATAR;
         }
     }
-    
+
     public boolean isValidMove(int movedX, int movedY) {
         boolean xValid = movedX >= 0 && movedX < world.length;
         boolean yValid = movedY >= 0 && movedY < world[0].length;

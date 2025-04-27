@@ -1,7 +1,11 @@
 package core;
 
+import edu.princeton.cs.algs4.StdDraw;
+import tileengine.TERenderer;
 import tileengine.TETile;
 import tileengine.Tileset;
+
+import java.awt.*;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -166,7 +170,7 @@ public class World {
 
 
     public TETile[][] getGrid() {
-    //Helper method to return our World to that Main.java can render it
+        //Helper method to return our World to that Main.java can render it
         return grid;
     }
 }
